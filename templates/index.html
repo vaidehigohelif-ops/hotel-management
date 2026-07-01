@@ -1,0 +1,75 @@
+{% extends "base.html" %}
+
+{% block hero %}
+<section class="hero">
+    <div class="container hero-content">
+        <p class="eyebrow">City-center stays with calm, polished service</p>
+        <h1>Grand Palace Hotel</h1>
+        <p class="hero-copy">
+            Elegant rooms, thoughtful amenities, and a front desk that keeps every arrival smooth.
+        </p>
+        <div class="hero-actions">
+            <a class="button-link" href="{{ url_for('reservation') }}">Book Your Stay</a>
+            <a class="button-link secondary" href="{{ url_for('about') }}">Explore Amenities</a>
+        </div>
+        <div class="hero-stats" aria-label="Hotel highlights">
+            <span><strong>24/7</strong> reception</span>
+            <span><strong>3</strong> room types</span>
+            <span><strong>Free</strong> Wi-Fi</span>
+        </div>
+    </div>
+</section>
+{% endblock %}
+
+{% block content %}
+
+<section class="intro-grid">
+    <div>
+        <p class="eyebrow">Your comfort, our priority</p>
+        <h2>Everything guests need for a relaxed stay.</h2>
+        <p>
+            Grand Palace Hotel brings together spacious rooms, attentive service,
+            dining, business facilities, and a quiet atmosphere for leisure and work trips.
+        </p>
+    </div>
+    <div class="feature-list">
+        <div class="feature-item">
+            <span class="feature-icon">01</span>
+            <div>
+                <h3>Luxury Rooms</h3>
+                <p>Comfortable bedding, generous layouts, and a calm finish.</p>
+            </div>
+        </div>
+        <div class="feature-item">
+            <span class="feature-icon">02</span>
+            <div>
+                <h3>Restaurant & Cafe</h3>
+                <p>Convenient dining from morning coffee to late meals.</p>
+            </div>
+        </div>
+        <div class="feature-item">
+            <span class="feature-icon">03</span>
+            <div>
+                <h3>Conference Hall</h3>
+                <p>Simple spaces for meetings, events, and business guests.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="room-strip" aria-label="Room types">
+    <article>
+        <span>Standard</span>
+        <strong>Practical comfort</strong>
+    </article>
+    <article>
+        <span>Deluxe</span>
+        <strong>More room to unwind</strong>
+    </article>
+    <article>
+        <span>Suite</span>
+        <strong>Premium stay experience</strong>
+    </article>
+</section>
+
+{% endblock %}

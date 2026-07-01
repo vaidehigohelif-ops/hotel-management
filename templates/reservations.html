@@ -1,0 +1,93 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<section class="page-section">
+    <div class="section-header">
+        <p class="eyebrow">Bookings</p>
+        <h1>Hotel Reservations</h1>
+        <p>Review current and upcoming bookings at a glance.</p>
+    </div>
+
+    {% with messages = get_flashed_messages() %}
+        {% if messages %}
+            {% for message in messages %}
+                <div class="alert success">
+                    <strong>{{ message }}</strong>
+                </div>
+            {% endfor %}
+        {% endif %}
+    {% endwith %}
+
+    {% if reservations %}
+        <div class="booking-summary">
+            <div>
+                <span>Total bookings</span>
+                <strong>{{ reservations|length }}</strong>
+            </div>
+            <div>
+                <span>Latest record</span>
+                <strong>#{{ reservations[0]["id"] }}</strong>
+            </div>
+        </div>
+
+        <div class="table-wrapper">
+            <table class="reservation-table">
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Name</th>
+                        <th>Phone</th>
+                        <th>Email</th>
+                        <th>Check-in</th>
+                        <th>Check-out</th>
+                        <th>Room</th>
+                        <th>Guests</th>
+                        <th>Requests</th>
+                        <th>Status</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for reservation in reservations %}
+                        {% if today < reservation["check_in"] %}
+                            {% set status = "Upcoming" %}
+                        {% elif reservation["check_in"] <= today <= reservation["check_out"] %}
+                            {% set status = "In Stay" %}
+                        {% else %}
+                            {% set status = "Departed" %}
+                        {% endif %}
+                    <tr>
+                        <td>{{ reservation["id"] }}</td>
+                        <td>{{ reservation["guest_name"] }}</td>
+                        <td>{{ reservation["phone"] }}</td>
+                        <td>{{ reservation["email"] }}</td>
+                        <td>{{ reservation["check_in"] }}</td>
+                        <td>{{ reservation["check_out"] }}</td>
+                        <td>{{ reservation["room_type"] }}</td>
+                        <td>{{ reservation["guests"] }}</td>
+                        <td>{{ reservation["special_requests"] or "None" }}</td>
+                        <td><span class="status-badge status-{{ status|lower|replace(' ', '-') }}">{{ status }}</span></td>
+                        <td>
+                            <form action="{{ url_for('delete_reservation', reservation_id=reservation['id']) }}"
+                                  method="POST"
+                                  class="delete-form"
+                                  data-guest-name="{{ reservation['guest_name'] }}">
+                                <button type="submit" class="delete-button">Remove</button>
+                            </form>
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    {% else %}
+        <div class="empty-state">
+            <h2>No reservations found</h2>
+            <p>New guest bookings will appear here as soon as they are submitted.</p>
+            <a class="button-link" href="{{ url_for('reservation') }}">Create Reservation</a>
+        </div>
+    {% endif %}
+</section>
+
+{% endblock %}
